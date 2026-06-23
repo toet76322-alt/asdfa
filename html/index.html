@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Nav with Search Bar (Pure HTML/CSS)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/nav-sidebar.css">
+    <link rel="stylesheet" href="../css/index-layout.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <meta name="color-scheme" content="light">
+<style>
+    /* Force light mode variables and colors globally */
+:root {
+    color-scheme: light;
+    --background-color: #ffffff;
+    --text-color: #111111;
+}
+
+html, body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    
+    /* Disables Chrome's "Auto-Dark Mode" feature on mobile devices */
+    color-scheme: light !important;
+}
+
+/* CRITICAL: If a device runs a media query to check for dark mode preferences, 
+   this forcefully overwrites it and keeps the styles identical to light mode.
+*/
+@media (prefers-color-scheme: dark) {
+    html, body {
+        background-color: #ffffff !important;
+        color: #111111 !important;
+    }
+}
+
+/* ==========================================
+   ADDED: 100% PURE CSS REVEAL ANIMATIONS
+   ========================================== */
+
+/* Define the reusable keyframe animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- TYPE A: ANIMATE IMMEDIATELY ON PAGE LOAD --- */
+/* (Perfect for things visible at the very top of the page) */
+.hero-copy,
+.hero-card-item {
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0; /* Keeps it hidden before animation starts */
+}
+
+/* Staggered delay for the top cards so they appear one after another */
+.hero-card-item:nth-child(1) { animation-delay: 0.1s; }
+.hero-card-item:nth-child(2) { animation-delay: 0.25s; }
+.hero-card-item:nth-child(3) { animation-delay: 0.4s; }
+
+
+/* --- TYPE B: ANIMATE ON SCROLL (MODERN CSS ONLY) --- */
+/* (Perfect for elements down the page like the highlights section) */
+.highlight-card {
+    /* Tells the browser to link the animation progress to the screen view scrollbar */
+    animation: fadeInUp linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 30%; /* Triggers as soon as it enters 5% of the screen */
+}
+
+/* Turn off all animations if a user has "Reduced Motion" enabled on their device */
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy, .hero-card-item, .highlight-card {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+</style>
+<body id="top">
+
+    <input type="checkbox" id="sidebar-toggle">
+
+    <label for="sidebar-toggle" class="overlay"></label>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="Prime Blitz logo">
+            <span>Prime Blitz</span>
+        </a>
+
+        <form action="#" method="GET" class="search-box desktop-search">
+            <input type="search" placeholder="Search website..." name="search" required>
+            <button type="submit" aria-label="Submit Search Query">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+        <ul class="desktop-menu">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Categories <i class="fa-solid fa-angle-down"></i></a>
+                <ul class="dropdown-content">
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Clothing Line</a></li>
+                    <li><a href="#">Digital Software</a></li>
+                    <li><a href="#">bruh</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#">Services <i class="fa-solid fa-angle-down"></i></a>
+                <ul class="dropdown-content">
+                    <li><a href="#">Consultation Hub</a></li>
+                    <li><a href="#">Device Repair</a></li>
+                    <li><a href="#">buh</a></li>
+                    <li><a href="#">buh</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Community</a></li>
+        </ul>
+
+        <div class="auth-container">
+            <a href="sign-in-up.html" class="auth-icon" title="Log In / Sign Up Integration Portal">
+                <i class="fa-solid fa-circle-user" style="font-size: 2.2rem;"></i>
+            </a>
+        </div>
+
+        <label for="sidebar-toggle" class="open-btn" aria-label="Open Mobile Menu Drawer">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+    </header>
+        <aside class="sidebar">
+        <div class="sidebar-header">
+            <label for="sidebar-toggle" class="close-btn" aria-label="Close Mobile Menu Drawer">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+        </div>
+        
+        <form action="#" method="GET" class="search-box mobile-search">
+            <input type="search" placeholder="Search website..." name="search" required>
+            <button type="submit" aria-label="Submit Search Query">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </form>
+        <nav class="sidebar-nav">
+            <a href="index.html">Home</a>
+            <details class="mobile-dropdown">
+                <summary>Categories</summary>
+                <div class="mobile-dropdown-content">
+                    <a href="#">Electronics</a>
+                    <a href="#">Clothing Line</a>
+                    <a href="#">Digital Software</a>
+                    <a href="#">Bruh</a>
+                </div>
+            </details>
+
+            <details class="mobile-dropdown">
+                <summary>Services</summary>
+                <div class="mobile-dropdown-content">
+                    <a href="#">Consultation Hub</a>
+                    <a href="#">Device Repair</a>
+                    <a href="#">Consultation Hub</a>
+                    <a href="#">Device Repair</a>
+                </div>
+            </details>
+
+            <a href="#">Contact</a>
+            <a href="#">About</a>
+            <a href="#">Community</a>
+            <a href="sign-in-up.html" class="mobile-auth">
+                <i class="fa-solid fa-circle-user" style="font-size: 2.5rem;"></i> Log In / Sign Up
+            </a>
+        </nav>
+    </aside>
+<section class="hero-section">
+        <div class="hero-copy">
+            <div class="hero-badge">New Launch</div>
+            <h1>Smarter tools for teams who move fast</h1>
+            <p>Prime Blitz helps you ship better work faster with a modern dashboard, live collaboration, and intelligent support built into every step.</p>
+            <div class="hero-ctas">
+                <a href="#faq" class="primary">Get Started</a>
+                <a href="#community" class="secondary">Join Community</a>
+            </div>
+        </div>
+        <div class="hero-media">
+            <div class="hero-card">
+                <div class="hero-card-item">
+                    <i class="fa-solid fa-rocket"></i>
+                    <div>
+                        <strong>Fast setup</strong>
+                        <span>Get live in minutes with easy onboarding.</span>
+                    </div>
+                </div>
+                <div class="hero-card-item">
+                    <i class="fa-solid fa-users"></i>
+                    <div>
+                        <strong>Team friendly</strong>
+                        <span>Collaborate across teams with fewer meetings.</span>
+                    </div>
+                </div>
+                <div class="hero-card-item">
+                    <i class="fa-solid fa-shield"></i>
+                    <div>
+                        <strong>Trusted security</strong>
+                        <span>Built with privacy and reliability in mind.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="highlight-section" aria-label="Feature highlights">
+        <div class="highlight-container">
+            <div class="highlight-copy">
+                <h2>Built for teams, loved by individuals</h2>
+                <p>Speed, security, and support — everything your project needs to move faster and stay reliable.</p>
+            </div>
+            <div class="highlight-cards">
+                <article class="highlight-card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Fast performance</h3>
+                    <p>Optimized workflows that help you ship features quickly without sacrificing quality.</p>
+                </article>
+                <article class="highlight-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Trusted security</h3>
+                    <p>Strong defaults and modern safeguards to keep customer data protected.</p>
+                </article>
+                <article class="highlight-card">
+                    <i class="fa-solid fa-headset"></i>
+                    <h3>Human support</h3>
+                    <p>Responsive support and a thriving community to help you when you need it.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+<footer class="page-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h2>Prime Blitz</h2>
+                <p>Prime Blitz brings innovation, reliable service, and a strong community connection to every customer. Explore our products, join our community, and reach out anytime.</p>
+                <p><strong>Contact</strong>: support@primeblitz.com</p>
+                <p><strong>Phone</strong>: +1 (800) 123-4567</p>
+                <a href="#top">Back to top</a>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h3>Explore</h3>
+                    <a href="#">Home</a>
+                    <a href="#">Categories</a>
+                    <a href="#">Services</a>
+                    <a href="#">Community</a>
+                </div>
+                <div id="faq">
+                    <h3>Support</h3>
+                    <a href="#faq">FAQ</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Submit Ticket</a>
+                    <a href="#">Shipping Info</a>
+                </div>
+                <div>
+                    <h3>Community</h3>
+                    <a href="#"><i class="fa-brands fa-discord"></i>Discord</a>
+                    <a href="#"><i class="fa-brands fa-telegram-plane"></i>Telegram</a>
+                    <a href="#"><i class="fa-brands fa-microsoft"></i>MS Teams</a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i>TikTok</a>
+                </div>
+                <div>
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Prime Blitz. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="index.html" aria-label="Reference"><i class="fa-solid fa-book"></i> Reference</a>
+            </div>
+        </div>
+    </footer>
+
+<div class="floating-actions" aria-label="Quick actions">
+        <input type="checkbox" id="fab-toggle">
+        
+        <div class="fab-menu">
+            <a href="#top" title="Back to top" aria-label="Back to top">
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+            <a href="#faq" title="FAQ" aria-label="FAQ">
+                <i class="fa-solid fa-circle-question"></i>
+            </a>
+        </div>
+        
+        <label for="fab-toggle" class="fab-main-btn" aria-label="Toggle Quick Actions">
+            <i class="fa-solid fa-plus"></i>
+        </label>
+    </div>
+
+</body>
+</html>
